@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marriage Biodata Maker – Create & Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="logo">Marriage Biodata</h1>
+      <p class="tagline">Create your biodata online — form on the left, live preview on the right</p>
+    </div>
+  </header>
+
+  <main class="app-layout">
+    <aside class="form-panel">
+      <div class="form-tabs">
+        <button type="button" class="tab active" data-tab="personal">Personal</button>
+        <button type="button" class="tab" data-tab="parents">Parents</button>
+        <button type="button" class="tab" data-tab="maternal">Maternal</button>
+        <button type="button" class="tab" data-tab="address">Address</button>
+      </div>
+      <div class="form-nav">
+        <button type="button" class="btn-nav" id="btnPrev" disabled>Previous</button>
+        <button type="button" class="btn-nav" id="btnNext">Next</button>
+      </div>
+
+      <form id="biodata-form" class="biodata-form">
+        <section class="form-section active" id="section-personal">
+          <h2>Personal Information</h2>
+          <div class="field">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Your full name" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender">
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+              <div class="other-specify-wrap" id="genderOtherWrap" style="display: none;">
+                <input type="text" id="genderOther" name="genderOther" placeholder="Specify (other)" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="dateOfBirth">Date of Birth</label>
+              <input type="date" id="dateOfBirth" name="dateOfBirth" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="timeOfBirth">Time of Birth</label>
+              <input type="time" id="timeOfBirth" name="timeOfBirth" />
+            </div>
+            <div class="field">
+              <label for="placeOfBirth">Place of Birth</label>
+              <input type="text" id="placeOfBirth" name="placeOfBirth" placeholder="City, State" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="religion">Religion</label>
+              <input type="text" id="religion" name="religion" placeholder="e.g. Hindu" />
+            </div>
+            <div class="field">
+              <label for="caste">Caste / Community</label>
+              <input type="text" id="caste" name="caste" placeholder="Optional" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="height">Height (cm)</label>
+              <input type="text" id="height" name="height" placeholder="e.g. 170" />
+            </div>
+            <div class="field">
+              <label for="complexion">Complexion</label>
+              <select id="complexion" name="complexion">
+                <option value="">Select</option>
+                <option value="Fair">Fair</option>
+                <option value="Wheatish">Wheatish</option>
+                <option value="Dark">Dark</option>
+                <option value="Olive">Olive</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="bloodGroup">Blood Group</label>
+              <select id="bloodGroup" name="bloodGroup">
+                <option value="">Select</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="maritalStatus">Marital Status</label>
+              <select id="maritalStatus" name="maritalStatus">
+                <option value="">Select</option>
+                <option value="Never Married">Never Married</option>
+                <option value="Divorced">Divorced</option>
+                <option value="Widowed">Widowed</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="education">Education</label>
+            <input type="text" id="education" name="education" placeholder="Degree, College/University" />
+          </div>
+          <div class="field">
+            <label for="occupation">Occupation</label>
+            <input type="text" id="occupation" name="occupation" placeholder="Job title, Company" />
+          </div>
+          <div class="field">
+            <label for="annualIncome">Annual Income (optional)</label>
+            <input type="text" id="annualIncome" name="annualIncome" placeholder="e.g. 10 LPA" />
+          </div>
+          <div class="field">
+            <label for="hobbies">Hobbies & Interests</label>
+            <textarea id="hobbies" name="hobbies" rows="2" placeholder="Reading, music, travel..."></textarea>
+          </div>
+          <div class="field">
+            <label for="horoscope">Horoscope (Rashi / Nakshatra)</label>
+            <input type="text" id="horoscope" name="horoscope" placeholder="e.g. Leo, Magha" />
+          </div>
+          <div class="field">
+            <label for="manglik">Manglik Status</label>
+            <select id="manglik" name="manglik">
+              <option value="">Select</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="Anshik">Anshik</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="partnerPreferences">Partner Preferences</label>
+            <textarea id="partnerPreferences" name="partnerPreferences" rows="3" placeholder="Expectations from life partner..."></textarea>
+          </div>
+          <div class="field photo-upload">
+            <label for="photo">Profile Photo (Page 1, right side)</label>
+            <input type="file" id="photo" name="photo" accept="image/*" />
+            <div class="photo-preview" id="photoPreview">
+              <span class="placeholder">No photo selected</span>
+            </div>
+          </div>
+          <div class="field repeat-section">
+            <label>Additional photos (Page 2)</label>
+            <div id="extra-photos-list" class="repeat-list extra-photos-list"></div>
+            <button type="button" class="btn-add" id="add-extra-photo">+ Add photo</button>
+          </div>
+        </section>
+
+        <section class="form-section" id="section-parents">
+          <h2>Parents</h2>
+          <div class="field">
+            <label for="familyType">Family Type</label>
+            <select id="familyType" name="familyType">
+              <option value="">Select</option>
+              <option value="Joint">Joint</option>
+              <option value="Nuclear">Nuclear</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fatherName">Father's Name</label>
+            <input type="text" id="fatherName" name="fatherName" placeholder="Full name" />
+          </div>
+          <div class="field">
+            <label for="fatherOccupation">Father's Occupation</label>
+            <input type="text" id="fatherOccupation" name="fatherOccupation" placeholder="Profession" />
+          </div>
+          <div class="field">
+            <label for="motherName">Mother's Name</label>
+            <input type="text" id="motherName" name="motherName" placeholder="Full name" />
+          </div>
+          <div class="field">
+            <label for="motherOccupation">Mother's Occupation</label>
+            <input type="text" id="motherOccupation" name="motherOccupation" placeholder="Profession / Homemaker" />
+          </div>
+          <div class="field repeat-section">
+            <label>Brothers</label>
+            <div id="brothers-list" class="repeat-list"></div>
+            <button type="button" class="btn-add" id="add-brother">+ Add Brother</button>
+          </div>
+          <div class="field repeat-section">
+            <label>Sisters</label>
+            <div id="sisters-list" class="repeat-list"></div>
+            <button type="button" class="btn-add" id="add-sister">+ Add Sister</button>
+          </div>
+          <div class="field">
+            <label for="familyValues">Family Values & Background</label>
+            <textarea id="familyValues" name="familyValues" rows="3" placeholder="Traditions, native place, values..."></textarea>
+          </div>
+        </section>
+
+        <section class="form-section" id="section-maternal">
+          <h2>Maternal</h2>
+          <div class="field repeat-section">
+            <label>Maternal (name fields)</label>
+            <div id="maternal-list" class="repeat-list"></div>
+            <button type="button" class="btn-add" id="add-maternal">+ Add</button>
+          </div>
+          <div class="field">
+            <label for="maternalPlace">Maternal Place</label>
+            <input type="text" id="maternalPlace" name="maternalPlace" placeholder="Village / Town, State" />
+          </div>
+        </section>
+
+        <section class="form-section" id="section-address">
+          <h2>Address</h2>
+          <div class="field">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" />
+          </div>
+          <div class="field">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" rows="2" placeholder="City, State, Country"></textarea>
+          </div>
+          <div class="field">
+            <label for="guardianRelation">Guardian / Parent Contact (optional)</label>
+            <select id="guardianRelation" name="guardianRelation">
+              <option value="">Relation</option>
+              <option value="Grandfather">Grandfather</option>
+              <option value="Grandmother">Grandmother</option>
+              <option value="Uncle">Uncle</option>
+              <option value="Aunt">Aunt</option>
+              <option value="Mama">Mama</option>
+              <option value="Other">Other</option>
+            </select>
+            <div class="other-specify-wrap" id="guardianOtherWrap" style="display: none;">
+              <input type="text" id="guardianOther" name="guardianOther" placeholder="Specify relation (e.g. Cousin)" />
+            </div>
+            <input type="text" id="guardianContact" name="guardianContact" placeholder="Contact (phone / name)" class="guardian-contact-input" />
+          </div>
+        </section>
+      </form>
+    </aside>
+
+    <section class="preview-panel">
+      <div class="preview-toolbar">
+        <span class="preview-label">Live Preview</span>
+        <div class="template-select">
+          <label for="template">Template</label>
+          <select id="template" name="template">
+            <option value="classic">Classic</option>
+            <option value="minimal">Minimal</option>
+            <option value="traditional">Traditional</option>
+          </select>
+        </div>
+        <button type="button" class="btn-download" id="btnDownload">Download PDF</button>
+      </div>
+      <div class="preview-wrapper">
+        <div id="biodata-preview" class="biodata-preview template-classic">
+          <div class="preview-page">
+            <div class="preview-header">
+              <img src="ganesha-icon.png" alt="" class="preview-ganpati-icon" />
+            </div>
+            <div class="preview-body">
+              <div class="preview-content">
+                <div class="preview-block">
+                  <h3>Personal</h3>
+                  <dl>
+                    <dt>Name</dt><dd data-field="fullName">—</dd>
+                    <dt>Gender</dt><dd data-field="gender">—</dd>
+                    <dt>Date of Birth</dt><dd data-field="dateOfBirth">—</dd>
+                    <dt>Time / Place of Birth</dt><dd data-field="timePlaceBirth">—</dd>
+                    <dt>Religion</dt><dd data-field="religion">—</dd>
+                    <dt>Caste</dt><dd data-field="caste">—</dd>
+                    <dt>Height</dt><dd data-field="height">—</dd>
+                    <dt>Complexion</dt><dd data-field="complexion">—</dd>
+                    <dt>Blood Group</dt><dd data-field="bloodGroup">—</dd>
+                    <dt>Marital Status</dt><dd data-field="maritalStatus">—</dd>
+                    <dt>Education</dt><dd data-field="education">—</dd>
+                    <dt>Occupation</dt><dd data-field="occupation">—</dd>
+                    <dt>Income</dt><dd data-field="annualIncome">—</dd>
+                    <dt>Hobbies</dt><dd data-field="hobbies">—</dd>
+                    <dt>Horoscope</dt><dd data-field="horoscope">—</dd>
+                    <dt>Manglik</dt><dd data-field="manglik">—</dd>
+                  </dl>
+                  <p class="preview-text preview-preferences" data-field="partnerPreferences">—</p>
+                </div>
+                <div class="preview-block">
+                  <h3>Parents</h3>
+                  <dl>
+                    <dt>Family Type</dt><dd data-field="familyType">—</dd>
+                    <dt>Father</dt><dd data-field="fatherName">—</dd>
+                    <dt>Father's Occupation</dt><dd data-field="fatherOccupation">—</dd>
+                    <dt>Mother</dt><dd data-field="motherName">—</dd>
+                    <dt>Mother's Occupation</dt><dd data-field="motherOccupation">—</dd>
+                    <dt>Brothers</dt><dd data-field="brothers">—</dd>
+                    <dt>Sisters</dt><dd data-field="sisters">—</dd>
+                    <dt>Family Background</dt><dd data-field="familyValues">—</dd>
+                  </dl>
+                </div>
+                <div class="preview-block">
+                  <h3>Maternal</h3>
+                  <dl>
+                    <dt>Maternal</dt><dd data-field="maternalNames">—</dd>
+                    <dt>Maternal Place</dt><dd data-field="maternalPlace">—</dd>
+                  </dl>
+                </div>
+                <div class="preview-block">
+                  <h3>Contact Information</h3>
+                  <dl>
+                    <dt>Phone</dt><dd data-field="phone">—</dd>
+                    <dt>Email</dt><dd data-field="email">—</dd>
+                    <dt>Address</dt><dd data-field="address">—</dd>
+                    <dt>Guardian</dt><dd data-field="guardianDisplay">—</dd>
+                  </dl>
+                </div>
+              </div>
+              <div class="preview-photo-wrap">
+                <div class="preview-photo" id="previewPhoto">
+                  <span>Photo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-page preview-page-2" id="preview-page-2">
+            <h3 class="preview-page-2-title">Additional Photos</h3>
+            <div id="preview-extra-photos" class="preview-extra-photos"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Create your marriage biodata in the browser. No sign-up required. Data stays on your device.</p>
+  </footer>
+
+  <script src="html2pdf.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
